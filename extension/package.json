@@ -1,0 +1,104 @@
+{
+  "name": "socrates-extension",
+  "displayName": "Socrates",
+  "description": "A VS Code chat extension and coding tutor scaffold.",
+  "version": "0.0.1",
+  "publisher": "socrates",
+  "private": true,
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "AI",
+    "Education"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onStartupFinished",
+    "onChatParticipant:socrates.tutor",
+    "onCommand:socrates.askSocrates",
+    "onCommand:socrates.showArchitectureDiagram"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "socrates.askSocrates",
+        "title": "Ask Socrates"
+      },
+      {
+        "command": "socrates.showArchitectureDiagram",
+        "title": "Show Architecture Diagram"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "socrates.askSocrates",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Socrates",
+      "properties": {
+        "socrates.expertiseLevel": {
+          "type": "string",
+          "default": "beginner",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "description": "Controls how Socrates explains code."
+        },
+        "socrates.priorLanguages": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Languages you already know; used for analogy bridges."
+        },
+        "socrates.llmProvider": {
+          "type": "string",
+          "default": "openai",
+          "enum": [
+            "openai",
+            "anthropic",
+            "mock"
+          ],
+          "description": "Which LLM provider to use."
+        },
+        "socrates.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "API key for the selected provider. (Stored in settings for scaffold only; consider SecretStorage later.)"
+        }
+      }
+    },
+    "chatParticipants": [
+      {
+        "id": "socrates.tutor",
+        "name": "socrates",
+        "description": "A coding tutor that helps you understand your code."
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/vscode": "^1.92.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@mariozechner/pi-agent": "^0.9.0",
+    "@mariozechner/pi-ai": "^0.67.68",
+    "effect": "4.0.0-beta.50"
+  }
+}
